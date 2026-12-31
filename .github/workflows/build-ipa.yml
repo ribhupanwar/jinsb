@@ -1,0 +1,46 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      team:
+        description: 'Apple Developer Team ID'
+        required: false
+        default: ''
+      bid:
+        description: 'Bundle Identifier'
+        required: false
+        default: ''
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build IPA
+        env:
+          TEAM: ${{ github.event.inputs.team || secrets.TEAM || '' }}
+          BID: ${{ github.event.inputs.bid || secrets.BID || '' }}
+        run: |
+          chmod +x build.sh tools/make_source.py
+          ./build.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jinsb-ipa
+          path: |
+            build/Build/Products/Debug-iphoneos/*.ipa
+            build/**/*.ipa
+          retention-days: 7
