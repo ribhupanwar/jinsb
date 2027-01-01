@@ -1,21 +1,98 @@
 {
- "id":"io.github.ribhupanwar.essentials.calllogmanual",
- "name":"Color Call Log Manual",
- "version":"1.0.0",
- "author":"Ribhu Panwar",
- "section":"Utilities",
- "description":"Manually maintain a local color-coded call list. 🔴 Missed, 🟢 Outgoing, 🔵 Incoming. Does not read or change Apple Phone Recents. Device testing pending.",
- "prefs":[
-  {"kind":"note","title":"Enter records yourself. This does not access the Phone app or its history. Do not store sensitive contact details."},
-  {"key":"contact","kind":"text","title":"Name or label","default":""},
-  {"key":"direction","kind":"choice","title":"Call type","options":["Missed","Outgoing","Incoming"],"default":"Missed"},
-  {"key":"filter","kind":"choice","title":"Show","options":["All","Missed","Outgoing","Incoming"],"default":"All"},
-  {"key":"page","kind":"slider","title":"Results page","min":1,"max":20,"step":1,"default":1},
-  {"key":"selected","kind":"slider","title":"Select row","min":1,"max":25,"step":1,"default":1},
-  {"key":"action","kind":"choice","title":"Action","options":["Idle","Add","Refresh","Delete selected","Clear all"],"default":"Idle"},
-  {"key":"confirmClear","kind":"switch","title":"Confirm Clear all","default":false},
-  {"key":"preview","kind":"text","title":"Color call list (generated)","default":""},
-  {"key":"status","kind":"text","title":"Status (generated)","default":"Ready"},
-  {"key":"historyJSON","kind":"text","title":"History data (do not edit)","default":"[]"}
- ]
+  "id": "io.github.ribhupanwar.essentials.calllogmanual",
+  "name": "Color Call Log Manual",
+  "version": "1.0.1",
+  "author": "Ribhu Panwar",
+  "section": "Utilities",
+  "description": "Manually maintain a local color-coded call list. 🔴 Missed, 🟢 Outgoing, 🔵 Incoming. Does not read or change Apple Phone Recents. Requires writable settings in Jinsb; 1.0.0 startup observed on iPhone, 1.0.1 device validation pending.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Enter records yourself. Does not access Phone history. Use non-sensitive labels: Jinsb may print preferences in diagnostics."
+    },
+    {
+      "key": "contact",
+      "kind": "text",
+      "title": "Name or label",
+      "default": ""
+    },
+    {
+      "key": "direction",
+      "kind": "choice",
+      "title": "Call type",
+      "options": [
+        "Missed",
+        "Outgoing",
+        "Incoming"
+      ],
+      "default": "Missed"
+    },
+    {
+      "key": "filter",
+      "kind": "choice",
+      "title": "Show",
+      "options": [
+        "All",
+        "Missed",
+        "Outgoing",
+        "Incoming"
+      ],
+      "default": "All"
+    },
+    {
+      "key": "page",
+      "kind": "slider",
+      "title": "Results page",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "key": "selected",
+      "kind": "slider",
+      "title": "Select row",
+      "min": 1,
+      "max": 25,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "key": "action",
+      "kind": "choice",
+      "title": "Action",
+      "options": [
+        "Idle",
+        "Add",
+        "Refresh",
+        "Delete selected",
+        "Clear all"
+      ],
+      "default": "Idle"
+    },
+    {
+      "key": "confirmClear",
+      "kind": "switch",
+      "title": "Confirm Clear all",
+      "default": false
+    },
+    {
+      "key": "preview",
+      "kind": "text",
+      "title": "Color call list (generated)",
+      "default": ""
+    },
+    {
+      "key": "status",
+      "kind": "text",
+      "title": "Status (generated)",
+      "default": "Ready"
+    },
+    {
+      "key": "historyJSON",
+      "kind": "text",
+      "title": "History data (do not edit)",
+      "default": "[]"
+    }
+  ]
 }
