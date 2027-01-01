@@ -16,3 +16,9 @@ Both are standalone SwiftUI source projects, not Jinsb packages or installable I
 - `native/EssentialsHub`: Font Manager (process-only preview), Slim Volume (in-app display), Media Saver (authorized local file import), Quick Notes, Quick Calculator and Image Compressor.
 
 Essentials Hub is a separate standalone native prototype, not an installable Jinsb package. No native build or iPhone tests have been run. No system HUD replacement, Instagram hook, or third-party font/binary redistribution is included.
+
+## Manual history packages
+
+Clipboard Pro Manual and Color Call Log Manual are now published as preference-based JavaScript packages. Text/contact labels are entered explicitly by the user; the scripts never read the clipboard or Apple Phone history, never use network access, and do not hook system UI. History uses ordinary Jinsb preferences, not secure storage; never enter secrets. Clipboard previews and selected text are visible in preferences and must be copied manually. Color Call Log uses color symbols rather than modifying Phone Recents. Both packages have explicit deletion and confirmed clear-all commands. 29 additional mock-host assertions passed, alongside the existing 12. iPhone testing remains pending. Global font and volume HUD replacement have not been implemented or published.
+
+From this directory, run `node tweaks/ClipboardProManual/test.mjs` and `node tweaks/ColorCallLogManual/test.mjs` to repeat the local mock tests.
