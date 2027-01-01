@@ -2,7 +2,9 @@
 
 ## Jinsb repository
 
-The `repo.json` catalog has one optional log-only source diagnostic. It does not change system UI or access private data. It is not device-tested.
+The `repo.json` catalog now contains Source Check, Quick Calculator, Unit Converter and Bill Splitter. The three new utilities are preference-based JavaScript packages; outputs appear in the Jinsb Log. They have no private API calls, system UI hooks, clipboard access, or network access. Mock-host tests passed 12 assertions and the manifest build check passed; real Jinsb import/execution on an iPhone is not tested.
+
+Develop with `node build.mjs`, `node build.mjs --check`, and `node test.mjs` from this directory.
 
 ## Native prototypes
 
