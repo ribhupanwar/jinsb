@@ -1,0 +1,15 @@
+{
+  "id": "com.ribhupanwar.instavid",
+  "name": "Instagram Video Download",
+  "version": "1.0.0",
+  "author": "Ribhu Panwar",
+  "section": "Apps",
+  "app": "com.instagram.Instagram",
+  "description": "Long press on videos in Instagram to download them to your camera roll. Works on Reels, posts, and stories.",
+  "prefs": [
+    { "key": "enabled", "title": "Enable Video Download", "kind": "switch", "default": true },
+    { "key": "haptic", "title": "Haptic Feedback on Download", "kind": "switch", "default": true },
+    { "key": "quality", "title": "Video Quality", "kind": "choice", "default": "high", "options": ["high", "medium", "low"] },
+    { "kind": "note", "title": "Long press any video in Instagram (Reels, feed posts, stories) to save it." }
+  ]
+}
