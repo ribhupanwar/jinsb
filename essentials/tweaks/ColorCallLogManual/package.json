@@ -1,14 +1,14 @@
 {
   "id": "io.github.ribhupanwar.essentials.calllogmanual",
   "name": "Color Call Log Manual",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "Ribhu Panwar",
   "section": "Utilities",
-  "description": "Manually maintain a local color-coded call list. 🔴 Missed, 🟢 Outgoing, 🔵 Incoming. Does not read or change Apple Phone Recents. Requires writable settings in Jinsb; 1.0.0 startup observed on iPhone, 1.0.1 device validation pending.",
+  "description": "Color-coded user-entered or user-supplied call records. 🔴 Missed, 🟢 Outgoing, 🔵 Incoming. Import a JSON list of labels, directions and dates. Does not read or change Apple Phone Recents. Settings may appear in diagnostics.",
   "prefs": [
     {
       "kind": "note",
-      "title": "Enter records yourself. Does not access Phone history. Use non-sensitive labels: Jinsb may print preferences in diagnostics."
+      "title": "Enter records yourself or paste a user-prepared JSON list. Does not access Phone history. Use non-sensitive labels: Jinsb may print preferences in diagnostics."
     },
     {
       "key": "contact",
@@ -26,6 +26,16 @@
         "Incoming"
       ],
       "default": "Missed"
+    },
+    {
+      "key": "batch",
+      "kind": "text",
+      "title": "Import JSON (optional)",
+      "default": ""
+    },
+    {
+      "kind": "note",
+      "title": "Import format: [{\"contact\":\"Example\",\"direction\":\"Incoming\",\"date\":\"2027-01-01T12:30:00+05:30\"}]. Choose Import. Dates are required; maximum 100 rows per import. Same label/type/UTC minute is skipped."
     },
     {
       "key": "filter",
@@ -64,6 +74,7 @@
       "options": [
         "Idle",
         "Add",
+        "Import",
         "Refresh",
         "Delete selected",
         "Clear all"
