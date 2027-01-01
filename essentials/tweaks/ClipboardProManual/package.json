@@ -1,0 +1,23 @@
+{
+  "id":"io.github.ribhupanwar.essentials.clipboardmanual",
+  "name":"Clipboard Pro Manual",
+  "version":"1.0.0",
+  "author":"Ribhu Panwar",
+  "section":"Utilities",
+  "description":"Manually save pasted text in a searchable local history with pins and delete. No clipboard polling, no cross-app hooks. Up to 500 entries subject to a 128,000-character storage budget. Settings storage is not a secure vault. Device testing pending.",
+  "prefs":[
+    {"kind":"note","title":"Paste or type text into New text yourself, then choose Save. Do not save passwords, OTPs, keys or sensitive information. History is stored in Jinsb preferences."},
+    {"key":"input","kind":"text","title":"New text (manual paste)","default":""},
+    {"key":"query","kind":"text","title":"Search history","default":""},
+    {"key":"onlyPinned","kind":"switch","title":"Pinned only","default":false},
+    {"key":"page","kind":"slider","title":"Results page","min":1,"max":20,"step":1,"default":1},
+    {"key":"selected","kind":"slider","title":"Select row on page","min":1,"max":25,"step":1,"default":1},
+    {"key":"action","kind":"choice","title":"Action","options":["Idle","Save","Refresh","Load selected","Toggle pin","Delete selected","Clear unpinned","Clear all"],"default":"Idle"},
+    {"key":"confirmClear","kind":"switch","title":"Confirm Clear all (also deletes pins)","default":false},
+    {"key":"preview","kind":"text","title":"History preview (generated)","default":""},
+    {"key":"result","kind":"text","title":"Selected text (copy manually)","default":""},
+    {"key":"status","kind":"text","title":"Status (generated)","default":"Ready"},
+    {"kind":"note","title":"Internal serialized history below. Editing this field may damage saved entries. A confirmed Clear all can reset damaged history."},
+    {"key":"historyJSON","kind":"text","title":"History data (do not edit)","default":"[]"}
+  ]
+}
