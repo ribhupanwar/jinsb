@@ -5,6 +5,7 @@ Standalone iOS SwiftUI source; public SDK APIs only.
 - Slim Volume: in-app vertical volume display and standard MPVolumeView. Does not replace iOS HUD.
 - Media Saver: manually import user-authorized movie/image files from Files, local storage, share and delete. No Instagram hooks, URL downloading, or restriction bypass.
 - Quick Notes: one manually saved protected local note.
+- Text Editor Pro: visible Select All, Copy, Cut and native Paste controls for text in the app's own editor. No system-wide edit-menu modifications.
 - Quick Calculator: four basic arithmetic operations.
 - Image Compressor: local JPEG export and share. May lose transparency/metadata; not guaranteed to reduce every file.
 
