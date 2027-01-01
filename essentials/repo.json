@@ -1,6 +1,6 @@
 {
   "name": "Ribhu Essentials",
-  "description": "Personal source catalog. V1 contains a harmless source diagnostic; native app prototypes are separate and are not Jinsb injection packages.",
+  "description": "Ribhu Essentials: local preference-based utilities and source check. Outputs appear in the Jinsb Log; no system-wide injection features. Device testing pending.",
   "packages": [
     {
       "id": "io.github.ribhupanwar.essentials.sourcecheck",
@@ -10,6 +10,133 @@
       "description": "Optional diagnostic: writes one confirmation to the Jinsb log. No UI hooks, data collection, settings changes or access to other apps.",
       "section": "Utilities",
       "script": "(function () { 'use strict'; log('Ribhu Essentials: source check completed. No system changes made.'); })();"
+    },
+    {
+      "id": "io.github.ribhupanwar.essentials.quickcalculator",
+      "name": "Quick Calculator",
+      "version": "1.0.0",
+      "author": "Ribhu Panwar",
+      "section": "Utilities",
+      "description": "Two-number arithmetic using preference sliders; result in Jinsb Log. No system hooks.",
+      "prefs": [
+        {
+          "key": "first",
+          "kind": "slider",
+          "title": "First number",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "key": "second",
+          "kind": "slider",
+          "title": "Second number",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "key": "operation",
+          "kind": "choice",
+          "title": "Operation",
+          "options": [
+            "Add",
+            "Subtract",
+            "Multiply",
+            "Divide"
+          ],
+          "default": "Add"
+        },
+        {
+          "kind": "note",
+          "title": "Change inputs, then check the Log tab for the calculated result."
+        }
+      ],
+      "script": "(function () {\n  \"use strict\";\n  let active = true;\n  function update() {\n    if (!active) return;\n    const a = Number(pref(\"first\")), b = Number(pref(\"second\"));\n    const op = pref(\"operation\");\n    if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a)>100 || Math.abs(b)>100) { log(\"Quick Calculator: invalid input\"); return; }\n    let result;\n    switch (op) {\n      case \"Add\": result=a+b; break;\n      case \"Subtract\": result=a-b; break;\n      case \"Multiply\": result=a*b; break;\n      case \"Divide\": if (b===0) { log(\"Quick Calculator: cannot divide by zero\"); return; } result=a/b; break;\n      default: log(\"Quick Calculator: unknown operation\"); return;\n    }\n    log(\"Quick Calculator: \"+String(Math.round(result*1e8)/1e8));\n  }\n  onPrefs(update);\n  onSwitch(on=>{active=!!on;if(active)update();});\n  update();\n})();\n"
+    },
+    {
+      "id": "io.github.ribhupanwar.essentials.tipsplitter",
+      "name": "Bill Splitter",
+      "version": "1.0.0",
+      "author": "Ribhu Panwar",
+      "section": "Utilities",
+      "description": "Split an INR bill including optional tip. Calculation is local; result appears in Jinsb Log.",
+      "prefs": [
+        {
+          "key": "bill",
+          "kind": "slider",
+          "title": "Bill amount (INR)",
+          "min": 0,
+          "max": 10000,
+          "step": 10,
+          "default": 1000
+        },
+        {
+          "key": "tip",
+          "kind": "slider",
+          "title": "Tip %",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "key": "people",
+          "kind": "slider",
+          "title": "Number of people",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "kind": "note",
+          "title": "Check the Log tab to see the total and per-person amount."
+        }
+      ],
+      "script": "(function(){\n  \"use strict\";\n  let active=true;\n  function update(){\n    if(!active)return;\n    const bill=Number(pref(\"bill\")),tip=Number(pref(\"tip\")),people=Number(pref(\"people\"));\n    if(!Number.isFinite(bill)||bill<0||bill>10000||!Number.isFinite(tip)||tip<0||tip>30||!Number.isInteger(people)||people<1||people>20){log(\"Bill Splitter: invalid input\");return;}\n    const total=bill*(1+tip/100);\n    log(\"Bill Splitter: total INR \"+total.toFixed(2)+\", per person INR \"+(total/people).toFixed(2));\n  }\n  onPrefs(update);onSwitch(on=>{active=!!on;if(active)update();});update();\n})();\n"
+    },
+    {
+      "id": "io.github.ribhupanwar.essentials.unitconverter",
+      "name": "Unit Converter",
+      "version": "1.0.0",
+      "author": "Ribhu Panwar",
+      "section": "Utilities",
+      "description": "Convert common units using preference controls; results appear in Jinsb Log. Works without network or system hooks.",
+      "prefs": [
+        {
+          "key": "value",
+          "kind": "slider",
+          "title": "Input value",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "key": "conversion",
+          "kind": "choice",
+          "title": "Conversion",
+          "options": [
+            "km to mi",
+            "mi to km",
+            "kg to lb",
+            "lb to kg",
+            "C to F",
+            "F to C",
+            "cm to in",
+            "in to cm"
+          ],
+          "default": "km to mi"
+        },
+        {
+          "kind": "note",
+          "title": "Change inputs, then check the Log tab for the converted value."
+        }
+      ],
+      "script": "(function () {\n  \"use strict\";\n  let active = true;\n  const conversions = {\n    \"km to mi\":[x=>x/1.609344,\"mi\"], \"mi to km\":[x=>x*1.609344,\"km\"],\n    \"kg to lb\":[x=>x/0.45359237,\"lb\"], \"lb to kg\":[x=>x*0.45359237,\"kg\"],\n    \"C to F\":[x=>x*9/5+32,\"°F\"], \"F to C\":[x=>(x-32)*5/9,\"°C\"],\n    \"cm to in\":[x=>x/2.54,\"in\"], \"in to cm\":[x=>x*2.54,\"cm\"]\n  };\n  function update() {\n    if (!active) return;\n    const value=Number(pref(\"value\")), kind=pref(\"conversion\");\n    if (!Number.isFinite(value) || Math.abs(value)>100 || !Object.prototype.hasOwnProperty.call(conversions,kind)) { log(\"Unit Converter: invalid input\"); return; }\n    if (value<0 && kind!==\"C to F\" && kind!==\"F to C\") { log(\"Unit Converter: enter a nonnegative length or weight\"); return; }\n    const [calculate,unit]=conversions[kind];\n    log(\"Unit Converter: \"+(Math.round(calculate(value)*1e4)/1e4)+\" \"+unit);\n  }\n  onPrefs(update); onSwitch(on=>{active=!!on;if(active)update();}); update();\n})();\n"
     }
   ]
 }
