@@ -1,0 +1,20 @@
+name: ClipboardPro
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  ClipboardPro:
+    type: application
+    platform: iOS
+    sources:
+      - ClipboardPro
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ribhu.clipboardpro
+        PRODUCT_NAME: ClipboardPro
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Clipboard Pro
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: 5.0
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1,2"
